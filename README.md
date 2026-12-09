@@ -1,82 +1,144 @@
-# Jogo da Velha com IA - Minimax e Poda Alfa-Beta
+# 🎮 Jogo da Velha com Inteligência Artificial
 
-## Descrição
-Projeto acadêmico de Inteligência Artificial para o curso de Análise e Desenvolvimento de Sistemas (IFPI). Implementa um jogo da velha com dois algoritmos de busca adversarial: Minimax e Poda Alfa-Beta.
+Projeto desenvolvido para a disciplina de **Inteligência Artificial**, do curso de Análise e Desenvolvimento de Sistemas do Instituto Federal do Piauí (IFPI), Campus Picos.
 
-## Funcionalidades
+O projeto consiste na implementação de um software jogador de Jogo da Velha utilizando os algoritmos **Minimax** e **Minimax com Poda Alfa-Beta**, permitindo comparar o desempenho de ambos na tomada de decisões.
 
-### Algoritmos
-- **Minimax**: Algoritmo de busca ótima para jogos de dois jogadores com informação perfeita
-- **Poda Alfa-Beta**: Otimização do Minimax que reduz em até 50% o número de nós avaliados
+## 👨‍💻 Autores
 
-### Modos de Jogo
-1. **Humano x Computador**: Você joga contra a IA
-2. **Computador x Computador**: Assistir duas IAs jogarem uma contra a outra
+- Tiago Moura e Silva
+- Marcos Renan Costa Paiva
 
-### Controles
-- Selecionar modo de jogo (combobox)
-- Escolher algoritmo (Minimax ou Poda Alfa-Beta)
-- Definir quem começa (Humano ou Computador)
-- Clicar nas casas do tabuleiro para fazer jogadas
-- Botão "Iniciar / Reiniciar" para nova partida
-- Botão "Sair" para fechar o programa
+**Instituição:** Instituto Federal do Piauí (IFPI)  
+**Curso:** Análise e Desenvolvimento de Sistemas  
+**Disciplina:** Inteligência Artificial  
+**Local:** Picos – PI
 
-### Estatísticas durante o jogo
-- **Nós avaliados**: Número de estados do jogo analisados pelo algoritmo
-- **Tempo de execução**: Tempo em segundos para encontrar a melhor jogada
+---
 
-## Como Executar
+## 🎯 Objetivo do projeto
 
-### Pré-requisitos
-- Python 3.x
-- Bibliotecas Tk (geralmente já vem com Python)
+Desenvolver um software capaz de jogar Jogo da Velha utilizando algoritmos de busca adversarial, analisando as possibilidades de jogadas e escolhendo as melhores decisões.
 
-### Instalação
-1. Clone ou baixe este repositório
-2. Execute o arquivo principal:
+O programa permite comparar o desempenho dos algoritmos considerando a quantidade de nós avaliados e o tempo necessário para encontrar uma jogada.
+
+## ⚙️ Funcionalidades
+
+- Modo **Humano x Computador**.
+- Modo **Computador x Computador**.
+- Escolha de quem inicia a partida.
+- Seleção entre os algoritmos Minimax e Poda Alfa-Beta.
+- Interface gráfica desenvolvida com Tkinter.
+- Contabilização dos nós avaliados.
+- Medição do tempo de execução da busca.
+- Opção para iniciar ou reiniciar uma partida.
+
+## 🧠 Algoritmos implementados
+
+### 1. Minimax
+
+O algoritmo Minimax analisa as possíveis jogadas até alcançar estados finais do jogo.
+
+- **+1:** vitória da inteligência artificial.
+- **-1:** derrota da inteligência artificial.
+- **0:** empate.
+
+A IA procura maximizar sua pontuação, enquanto considera que o adversário tentará minimizar esse resultado.
+
+### 2. Poda Alfa-Beta
+
+A poda Alfa-Beta é uma otimização do algoritmo Minimax.
+
+Ela utiliza dois limites:
+
+- **Alfa:** melhor valor garantido ao jogador maximizador.
+- **Beta:** melhor valor garantido ao jogador minimizador.
+
+Quando beta é menor ou igual a alfa, os demais ramos daquela busca podem ser descartados, reduzindo a quantidade de estados avaliados sem alterar o resultado minimax.
+
+## 🛠️ Tecnologias utilizadas
+
+- **Python:** linguagem de programação.
+- **Tkinter:** construção da interface gráfica.
+- **Time / perf_counter:** medição do tempo de execução.
+
+## ▶️ Como executar o projeto
+
+**1. Requisitos**
+
+Ter o Python instalado no computador, com suporte ao Tkinter.
+
+**2. Clonar o repositório**
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+**3. Entrar na pasta do projeto**
+
+```bash
+cd NOME_DO_REPOSITORIO
+```
+
+**4. Executar o programa**
 
 ```bash
 python jogo_da_velha_ia.py
 ```
 
-### Rodando
-- Doble clique no arquivo `jogo_da_velha_ia.py` ou execute no terminal
-- A interface gráfica será aberta
+## 📊 Avaliação experimental
 
-## Detalhes Técnicos
+A comparação dos algoritmos foi realizada utilizando 56 posições válidas e não terminais, sendo oito posições para cada quantidade de casas vazias, de duas a oito.
 
-### Estrutura do Jogo
-- Tabuleiro com 9 posições (0-8)
-- Linhas de vitória: linhas, colunas e diagonais
-- Símbolos: "X" (humano) e "O" (IA)
+Foram realizadas 112 medições, considerando os dois algoritmos em cada posição.
 
-### Algoritmos Implementados
+### Resultados obtidos
 
-**Minimax** (`minimax` function):
-- Explora árvore de jogo completa
-- Retorna score: +1 vitória IA, -1 derrota, 0 empate
-- Sem poda: visita todos os nós possíveis
+| Algoritmo | Nós médios | Tempo médio |
+|---|---:|---:|
+| Minimax | 9.939,2 | 0,010204 s |
+| Alfa-Beta | 644,9 | 0,000776 s |
 
-**Poda Alfa-Beta** (`alphabeta` function):
-- Mesma lógica do Minimax
-- Alpha: melhor score para Max (IA)
-- Beta: melhor score para Min (humano)
-- **Pruning**: para a busca quando beta <= alpha
-- **Benefício**: visita cerca de metade dos nós do Minimax
+### Análise dos resultados
 
-### Estatísticas Coletadas
-- Número total de nós avaliados
-- Tempo de execução em segundos
-- Comparativo entre algoritmos em diferentes posições do tabuleiro
+- A poda Alfa-Beta reduziu aproximadamente **93,51%** dos nós avaliados.
+- Houve redução de aproximadamente **92,39%** no tempo médio de execução.
+- Os dois algoritmos encontraram os mesmos valores de avaliação nas posições testadas.
 
-## Relatórios
+Os resultados demonstram que a poda Alfa-Beta reduz significativamente o custo da busca, preservando a qualidade da decisão do Minimax.
 
-O projeto pode gerar dados para o relatório acadêmico:
-- Estatísticas por algoritmo e modo de jogo
-- Comparativo de performance (nós e tempo)
-- Dados para gráficos de comparação Minimax vs Alfa-Beta
+## 📁 Estrutura do projeto
 
-## Observações
-- O jogo é perfeito: com otimos algoritmos, o empate é garantido em jogo ótimo
-- A poda alfa-beta não altera o resultado, apenas reduz o custo computacional
-- Funciona em qualquer sistema operacional com Python e Tkinter
+```text
+jogo-da-velha-ia/
+│
+├── jogo_da_velha_ia.py
+├── README.md
+└── Relatorio_Jogo_da_Velha_SBC.pdf
+```
+
+## 📄 Relatório acadêmico
+
+O relatório apresenta:
+
+- Formulação do problema.
+- Apresentação do software.
+- Explicação dos algoritmos implementados.
+- Metodologia de avaliação.
+- Gráficos de comparação.
+- Análise dos resultados.
+- Conclusão.
+
+## 📝 Conclusão
+
+O projeto demonstrou, por meio da implementação e dos testes realizados, que o algoritmo Minimax permite encontrar decisões ótimas para o Jogo da Velha.
+
+A poda Alfa-Beta mantém a avaliação minimax e reduz significativamente o esforço computacional, tornando a busca mais eficiente.
+
+A atividade possibilitou aplicar conceitos de Inteligência Artificial, busca adversarial e análise comparativa de algoritmos.
+
+---
+
+**Instituto Federal do Piauí – IFPI | Campus Picos**  
+**Análise e Desenvolvimento de Sistemas | Inteligência Artificial**  
+**2026**
